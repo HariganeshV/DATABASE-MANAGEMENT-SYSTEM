@@ -1,0 +1,118 @@
+import os
+
+# File name to store student data
+FILE_NAME = "students.txt"
+
+# Create a student record
+def create_student(student_id, name, age, grade):
+    with open(FILE_NAME, "a") as file:
+        file.write(f"{student_id},{name},{age},{grade}\n")
+    print("Student record added successfully.")
+
+# Read all student records
+def read_students():
+    if not os.path.exists(FILE_NAME):
+        print("No student records found.")
+        return
+
+    with open(FILE_NAME, "r") as file:
+        students = file.readlines()
+   
+    if not students:
+        print("No student records found.")
+        return
+
+    print("Student Records:")
+    for student in students:
+        student_data = student.strip().split(",")
+        print(f"ID: {student_data[0]}, Name: {student_data[1]}, Age: {student_data[2]}, Grade: {student_data[3]}")
+
+# Update a student record
+def update_student(student_id, name=None, age=None, grade=None):
+    if not os.path.exists(FILE_NAME):
+        print("No student records found.")
+        return
+
+    updated = False
+    with open(FILE_NAME, "r") as file:
+        students = file.readlines()
+
+    with open(FILE_NAME, "w") as file:
+        for student in students:
+            student_data = student.strip().split(",")
+            if student_data[0] == student_id:
+                if name:
+                    student_data[1] = name
+                if age:
+                    student_data[2] = age
+                if grade:
+                    student_data[3] = grade
+                updated = True
+            file.write(",".join(student_data) + "\n")
+
+    if updated:
+        print("Student record updated successfully.")
+    else:
+        print("Student ID not found.")
+
+# Delete a student record
+def delete_student(student_id):
+    if not os.path.exists(FILE_NAME):
+        print("No student records found.")
+        return
+
+    deleted = False
+    with open(FILE_NAME, "r") as file:
+        students = file.readlines()
+
+    with open(FILE_NAME, "w") as file:
+        for student in students:
+            student_data = student.strip().split(",")
+            if student_data[0] == student_id:
+                deleted = True
+                continue
+            file.write(student)
+
+    if deleted:
+        print("Student record deleted successfully.")
+    else:
+        print("Student ID not found.")
+
+# Menu for user interaction
+def menu():
+    while True:
+        print("\n--- Student Information System ---")
+        print("1. Add Student")
+        print("2. View Students")
+        print("3. Update Student")
+        print("4. Delete Student")
+        print("5. Exit")
+       
+        choice = input("Enter your choice: ")
+        if choice == "1":
+            student_id = input("Enter Student ID: ")
+            name = input("Enter Name: ")
+            age = input("Enter Age: ")
+            grade = input("Enter Grade: ")
+            create_student(student_id, name, age, grade)
+        elif choice == "2":
+            read_students()
+        elif choice == "3":
+            student_id = input("Enter Student ID to update: ")
+            print("Leave fields empty if no change is needed.")
+            name = input("Enter new Name: ")
+            age = input("Enter new Age: ")
+            grade = input("Enter new Grade: ")
+            update_student(student_id, name, age, grade)
+        elif choice == "4":
+            student_id = input("Enter Student ID to delete: ")
+            delete_student(student_id)
+        elif choice == "5":
+            print("Exiting the program. Goodbye!")
+            break
+        else:
+            print("Invalid choice! Please try again.")
+
+# Run the menu
+if __name__ == "__main__":
+    menu()
